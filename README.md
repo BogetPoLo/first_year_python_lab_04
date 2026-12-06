@@ -1,143 +1,70 @@
 # Лабораторная работа № 4. Алгоритмический мини-пакет
 
-## Иерархия файлов
-
-- `src/`
-  - `algo_package/`
-    - `__init__.py`
-    - `__main__.py`
-    - `gcd.py`
-    - `all_sorting.py`
-    - `struct.py`
-    - `random_number_generators.py`
-    - `benchmark.py`
-    - `errors.py`
-  - `queue.json`
-- `tests/`
-  - `__init__.py`
-  - `test_algo_package.py`
-
-### НОД
-
-Итеративный алгоритм:
-
-```bash
-python -m algo_package gcd --type-processing iter 48 18
-```
-
-Рекурсивный алгоритм:
-
-```bash
-python -m algo_package gcd --type-processing rec 48 18
-```
-
-Результат обоих вызовов: `6`.
-
-Отрицательные числа:
-
-```bash
-python -m algo_package gcd --type-processing rec -- -48 18
-```
-
-Результат: `6`.
-
-### Ограничения рекурсии
-
-В Python ограничение по рекурсии примерно 1000 повторений. Можно проверить командой:
-
-```bash
-python -c "import sys; print(sys.getrecursionlimit())"
-```
-
-### Сортировки
-
-У сортировок поддерживается только тип int, иначе будет ошибка: TypeError
-
-Сортировка выбором:
-
-```bash
-python -m algo_package my-sorted --type-sort selection 3 -5 1 1 1 1 -12381673171237861726
-```
-
-Сортировка слиянием:
-
-```bash
-python -m algo_package my-sorted --type-sort merge 3 -5 1 1 1 1 -12381673171237861726
-```
-
-Результат:
+## Структура проекта
 
 ```text
--12381673171237861726 -5 1 1 1 1 3
+first_year_python_lab_04/
+├── src/
+│   └── algo_package/
+│       ├── __init__.py
+│       ├── __main__.py # Демонстрация функционала
+│       ├── gcd.py # Итеративный и рекурсивный НОД
+│       ├── all_sorting.py # Сортировки выбором и слиянием
+│       ├── struct.py # Очередь
+│       ├── errors.py # Пользовательские исключения
+│       ├── random_number_generators.py # Генераторы наборов данных
+│       └── benchmark.py # Измерение времени сортировок
+├── tests/
+│   └── test_algo_package.py
+├── __init__.py
+├── README.md
+├── pyproject.toml
+├── requirements.txt
+└── uv.lock
 ```
 
-### Очередь
+## Реализованный функционал
 
-Добавление:
+- **Наибольший общий делитель (НОД)**:
+  - `gcd_iterative(num_one, num_two)` — итеративный алгоритм Евклида.
+  - `gcd_recursively(num_one, num_two)` — рекурсивный алгоритм Евклида.
 
-```bash
-python -m algo_package queue-structures --action add первый
-python -m algo_package queue-structures --action add второй
-```
+- **Сортировки**:
+  - `selection(initial_list)` — сортировка выбором.
+  - `merge(initial_list)` — сортировка слиянием.
 
-Просмотр первого элемента без удаления:
+- **Структура данных — очередь**:
+  - `StructQueue()` — создание пустой очереди.
+  - `queue + item` — добавление элемента, метод `__add__`.
+  - `queue.dell_item()` — извлечение первого элемента.
+  - `queue.give_item()` — просмотр первого элемента без удаления.
+  - `len(queue)` — количество элементов, метод `__len__`.
+  - `bool(queue)` — проверка наличия элементов, метод `__bool__`.
 
-```bash
-python -m algo_package queue-structures --action give-item
-```
+- **Генераторы наборов**:
+  - `random_nums(size, seed)` — случайный набор.
+  - `sorted_random_nums(size, seed)` — отсортированный набор.
+  - `revers_sorted_random_nums(size, seed)` — набор в обратном порядке.
+  - `almost_sorted_random_nums(size, seed)` — почти отсортированный набор.
+  - `duplicates_random_nums(size, seed)` — набор с большим количеством дубликатов.
 
-Извлечение первого элемента:
+- **Benchmark** — функция `benchmark_func()`. Сравнивает сортировки на пяти типах наборов размером 100, 1000 и 10000 элементов. Для каждого случая выполняются пять повторов. Генерация и копирование входа не включаются в измерение.
 
-```bash
-python -m algo_package queue-structures --action del
-```
+  Первые три строки данных из контрольного запуска:
 
-Количество элементов:
+  | Генератор | Сортировка | Размер | Среднее время, мс | Ожидаемый рост |
+  |---|---|---:|---:|---:|
+  | random | selection | 100 | 0.0642 | 0.00 |
+  | random | merge | 100 | 0.0733 | 0.00 |
+  | random | selection | 1000 | 6.7223 | 100.00 |
 
-```bash
-python -m algo_package queue-structures --action len
-```
+  Для первого размера значение `0.00` означает отсутствие предыдущего измерения для сравнения. Время зависит от условий запуска.
 
-Проверка наличия элементов:
-
-```bash
-python -m algo_package queue-structures --action bool
-```
-
-### Генераторы наборов
-
-Случайный:
-
-```bash
-python -m algo_package set-generators --type-random-list random 10 67
-```
-
-Отсортированный:
-
-```bash
-python -m algo_package set-generators --type-random-list sorted 10 67
-```
-
-Обратный:
-
-```bash
-python -m algo_package set-generators --type-random-list revers 10 67
-```
-
-Почти отсортированный:
-
-```bash
-python -m algo_package set-generators --type-random-list almost 10 67
-```
-
-С большим количеством дубликатов:
-
-```bash
-python -m algo_package set-generators --type-random-list duplicates 100 67
-```
-
-### Benchmark
-
-```bash
-python -m algo_package analyze-sorted-func
-```
+- **Тестирование**:
+  - `test_empty()` — сортировка пустого списка.
+  - `test_single_element()` — сортировка одного элемента и сохранение исходного списка.
+  - `test_sorted_and_reversed()` — сортировка отсортированного и обратного списков без изменения входа.
+  - `test_duplicates()` — сортировка списка с дубликатами без изменения входа.
+  - `test_negative_nums()` — сортировка отрицательных чисел без изменения входа.
+  - `test_generator()` — воспроизводимость всех пяти генераторов с одинаковым seed, проверка длины и типов элементов.
+  - `test_empty_queue()` — длина и логическое значение пустой очереди, исключения `ErrorDellElement` и `IndexError` при извлечении и просмотре.

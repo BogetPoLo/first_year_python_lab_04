@@ -1,22 +1,12 @@
-import json
 from dataclasses import dataclass
-
-from pathlib import Path
-from typing import Any
 
 from algo_package.errors import ErrorDellElement
 
 
 @dataclass()
 class StructQueue:
-    def __init__(self, name_file: str) -> None:
+    def __init__(self) -> None:
         self.queue: list[str | int] = []
-
-        file: Path = Path(name_file)
-        if file.is_file():
-            with open(name_file, mode="r", encoding="utf8") as rfile:
-                data = json.load(rfile)
-                self.queue = data["queue"]
 
     def __add__(self, other: str | int):
         """Добавление элемент в конец очереди"""
@@ -49,8 +39,3 @@ class StructQueue:
     def __bool__(self) -> bool:
         """Возвращает True если очередь не пустая, False если очередь пустая"""
         return len(self.queue) > 0
-
-    def write_file(self, name_file: str, data: dict[str, Any]) -> None:
-        """Записывает изменения в файл"""
-        with open(name_file, mode="w", encoding="utf8") as wfile:
-            json.dump(data, wfile, ensure_ascii=False, indent=4)

@@ -54,26 +54,20 @@ def test_generator():
             assert all(type(item) is int for item in one)
 
 
-def test_empty_queue():
-    with TemporaryDirectory() as dir:
-        file = Path(dir) / "test_queue.json"
+def test_empty_queue() -> None:
+    queue = StructQueue()
 
-        with file.open(mode="w", encoding="utf8") as wfile:
-            json.dump({"queue": []}, wfile)
+    assert len(queue) == 0
+    assert not queue
 
-        queue = StructQueue(file)
+    with pytest.raises(ErrorDellElement):
+        queue.dell_item()
 
-        assert len(queue) == 0
-        assert not queue
+    with pytest.raises(IndexError):
+        queue.give_item()
 
-        with pytest.raises(ErrorDellElement):
-            queue.dell_item()
-
-        with pytest.raises(IndexError):
-            queue.give_item()
-
-        assert len(queue) == 0
-        assert not queue
+    assert len(queue) == 0
+    assert not queue
 
 
 def test_single_element() -> None:
