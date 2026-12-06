@@ -1,63 +1,143 @@
-# Шаблон репозитория, для успешной сдачи лабораторных работ.
+# Лабораторная работа № 4. Алгоритмический мини-пакет
 
-## Введение
-Данный шаблон является примером оформления кода для сдачи лабораторных работ.
-Рекомендуется  строго его придерживаться во избежания проблем при сдаче и понижения баллов
+## Иерархия файлов
 
+- `src/`
+  - `algo_package/`
+    - `__init__.py`
+    - `__main__.py`
+    - `gcd.py`
+    - `all_sorting.py`
+    - `struct.py`
+    - `random_number_generators.py`
+    - `benchmark.py`
+    - `errors.py`
+  - `queue.json`
+- `tests/`
+  - `__init__.py`
+  - `test_algo_package.py`
 
-## Структура проекта
+### НОД
 
- <pre>
-    .
-    ├── lab<# лабораторной работы>             # Кодовая база вашей лабораторной работы
-    │   ├── src/                               # Исходный код
-    │   ├── tests/                             # Unit тесты
-    │   ├── uv.lock                            # зависимости вашего проекта
-    │   ├── report.pdf                         # Отчет
-    │   ├── .gitignore                         # git ignore файл
-    │   ├──.pre-commit-config.yaml             # Средства автоматизации проверки кодстайла
-    │   ├── README.md                          # Описание вашего проекта, с описанием файлов и с титульником о том,
-                                               # что и какая задача
-</pre>
+Итеративный алгоритм:
 
-В папке [src](./src) лежат файлы с реализацией задачи заданной в лабораторной работе. Обязательным файлом является файл
-[main.py](./src/main.py) в котором описана точка входа в приложение - функция **main**. Требования к коду:
-- Переменные, функции и модули именуются по [**snake_case**](https://realpython.com/ref/glossary/snake-case/)
-- Константы должны быть вынесены в файл **constants.py** и именовановаться с помощию символов в верхнем регистре
-- Классы должны именоваться в [**PascalCase**](https://habr.com/ru/articles/724556/)
-- Имена сущностей должны быть осмысленные и содержательные
-- Все отступы должны быть консистентны: 1 TAB = 4 spaces
-- Весь функционал должен быть описан в функциях и в классах. Не допускается писать весь в глобальном скоупе или в одной функции
-- К каждой функции должны быть описаны  [**docstring**](https://peps.python.org/pep-0257/) и аннотации к аргументам и выходным параметрам функций.
-
-В качестве референса проще cходу соблюдать [**PEP8**](https://peps.python.org/pep-0008/) и использовать IDE c готовой поддержкой:
-например PyCharm или VSCode c настроенными плагинами.
-В ходе попыток запушить код в репозиторий ваш код будет проходить проверку статическим анализатором [**mypy**](https://mypy-lang.org/)
-а также с встроенным в [**ruff**](https://astral.sh/ruff) на предмет нарушения код стайла. При работе с кодовой базой
-всю работу необходимо выполнять в [виртуальном окружении](https://docs.python.org/3/tutorial/venv.html)
-
-
-В папке [tests](./tests) лежат [unit тесты](https://tproger.ru/articles/testiruem-na-python-unittest-i-pytest-instrukcija-dlja-nachinajushhih) для проверки функциональности программы или ее частей.
-Рекомендуется использовать pytest. Также название тестов должно быть осмысленно и содержать определение проверямой части.
-Базовые соглашения pytest можно посмотреть [здесь](https://www.qabash.com/pytest-default-naming-conventions-guide/).
-Рекомендуется проверять не только успешные кейсы, но и краевые условия и кейсы в которых была допущена ошибка (неудачные кейсы).
-
-В качестве пакетного менджера в данном шаблоне/репозитории используется [uv](https://github.com/astral-sh/uv).
-Можно использовать и [стандартные виртальные окружения](https://docs.python.org/3/library/venv.html). В таком случае необходимо добавить в репозиторий `requirements.txt`.
-Это достигается командой
-```shell
-pip freeze > requirements.txt
+```bash
+python -m algo_package gcd --type-processing iter 48 18
 ```
-Также разрешается использовать [`poetry`](https://python-poetry.org/)
-## Как работать с репозиторием и шаблонами
-1. Необходимо создать репозиторий из этого шаблона. Посмотреть можно [здесь](https://docs.github.com/ru/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
-2. Склонировать или спуллить его к себе на машину командами `git pull` или `git clone`
-3. Создать виртуальное окружение:
 
-    a. Для uv прописать команду `uv venv`. Затем прописать `.venv/bin/activate` в терминале
+Рекурсивный алгоритм:
 
-    b. Для обычного python `python -m venv <имя директории где будет храниться папка .venv>`. Затем прописать `.venv/bin/activate` в терминале
-4. Установить [`pre-commit`](https://pre-commit.com/). Для этого достаточно ввести команду `pip install pre-commit`
-5. Выполнить команду `pre-commit install`
-6. При запушивании в репозиторий необходимо правильно составлять сообщения коммита. Правила можно прочитать [здесь](https://github.com/RomuloOliveira/commit-messages-guide/blob/master/README_ru-RU.md)
-7. **Внимательно** читайте то, что пишется при попытке коммита, если исправили ошибки нужно заново добавить отредактированные файлы в гит и попробовать коммитнуть
+```bash
+python -m algo_package gcd --type-processing rec 48 18
+```
+
+Результат обоих вызовов: `6`.
+
+Отрицательные числа:
+
+```bash
+python -m algo_package gcd --type-processing rec -- -48 18
+```
+
+Результат: `6`.
+
+### Ограничения рекурсии
+
+В Python ограничение по рекурсии примерно 1000 повторений. Можно проверить командой:
+
+```bash
+python -c "import sys; print(sys.getrecursionlimit())"
+```
+
+### Сортировки
+
+У сортировок поддерживается только тип int, иначе будет ошибка: TypeError
+
+Сортировка выбором:
+
+```bash
+python -m algo_package my-sorted --type-sort selection 3 -5 1 1 1 1 -12381673171237861726
+```
+
+Сортировка слиянием:
+
+```bash
+python -m algo_package my-sorted --type-sort merge 3 -5 1 1 1 1 -12381673171237861726
+```
+
+Результат:
+
+```text
+-12381673171237861726 -5 1 1 1 1 3
+```
+
+### Очередь
+
+Добавление:
+
+```bash
+python -m algo_package queue-structures --action add первый
+python -m algo_package queue-structures --action add второй
+```
+
+Просмотр первого элемента без удаления:
+
+```bash
+python -m algo_package queue-structures --action give-item
+```
+
+Извлечение первого элемента:
+
+```bash
+python -m algo_package queue-structures --action del
+```
+
+Количество элементов:
+
+```bash
+python -m algo_package queue-structures --action len
+```
+
+Проверка наличия элементов:
+
+```bash
+python -m algo_package queue-structures --action bool
+```
+
+### Генераторы наборов
+
+Случайный:
+
+```bash
+python -m algo_package set-generators --type-random-list random 10 67
+```
+
+Отсортированный:
+
+```bash
+python -m algo_package set-generators --type-random-list sorted 10 67
+```
+
+Обратный:
+
+```bash
+python -m algo_package set-generators --type-random-list revers 10 67
+```
+
+Почти отсортированный:
+
+```bash
+python -m algo_package set-generators --type-random-list almost 10 67
+```
+
+С большим количеством дубликатов:
+
+```bash
+python -m algo_package set-generators --type-random-list duplicates 100 67
+```
+
+### Benchmark
+
+```bash
+python -m algo_package analyze-sorted-func
+```
